@@ -1,0 +1,134 @@
+
+<div class="home-page">
+
+  <!-- Hero Section -->
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <span class="hero-label">
+        YOUR CAREER STARTS HERE
+      </span>
+
+      <h1>
+        Find Your Next
+        <span>Internship Opportunity</span>
+      </h1>
+
+      <p>
+        StageLink connects students with companies offering
+        internship opportunities. Discover, apply, and take
+        your first step toward your professional future.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a routerLink="/offers" class="primary-button">
+          Explore Offers
+        </a>
+
+        <a routerLink="/register" class="secondary-button">
+          Create Account
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-decoration">
+      <div class="decoration-card">
+        <span class="decoration-icon">🎓</span>
+        <h3>Your Future Starts Today</h3>
+        <p>Discover opportunities and build your experience.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+
+    <div class="section-heading">
+      <span>WHY STAGELINK?</span>
+      <h2>Everything You Need to Start</h2>
+      <p>
+        A simple platform to help students and companies
+        connect around internship opportunities.
+      </p>
+    </div>
+
+    <div class="features-grid">
+
+      <div
+        class="feature-card"
+        *ngFor="let feature of features"
+      >
+        <div class="feature-icon">
+          {{ feature.icon }}
+        </div>
+
+        <h3>{{ feature.title }}</h3>
+
+        <p>{{ feature.description }}</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="steps-section">
+
+    <div class="section-heading">
+      <span>GET STARTED</span>
+      <h2>How StageLink Works</h2>
+      <p>Three simple steps to begin your internship journey.</p>
+    </div>
+
+    <div class="steps-grid">
+
+      <div
+        class="step-card"
+        *ngFor="let step of steps"
+      >
+        <span class="step-number">{{ step.number }}</span>
+
+        <h3>{{ step.title }}</h3>
+
+        <p>{{ step.description }}</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Call To Action -->
+  <section class="cta-section">
+
+    <h2>Ready to Start Your Journey?</h2>
+
+    <p>
+      Explore available internship offers and find
+      an opportunity to develop your skills.
+    </p>
+
+    <a routerLink="/offers" class="primary-button">
+      Find an Internship
+    </a>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <h3>StageLink</h3>
+
+    <p>
+      Connecting students with internship opportunities.
+    </p>
+
+    <span>© 2026 StageLink. All rights reserved.</span>
+
+  </footer>
+
+</div>

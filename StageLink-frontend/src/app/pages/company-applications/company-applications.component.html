@@ -1,0 +1,90 @@
+
+<div class="applications-container">
+
+  <h1>Received Applications</h1>
+  <p class="subtitle">
+    Manage applications submitted to your internship offers.
+  </p>
+
+  <div *ngIf="loading" class="message">
+    Loading applications...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <div
+    *ngIf="!loading && !errorMessage && applications.length === 0"
+    class="empty-message"
+  >
+    No applications received yet.
+  </div>
+
+  <div
+    *ngFor="let application of applications"
+    class="application-card"
+  >
+
+    <div class="card-header">
+      <div>
+        <h2>{{ application.studentName }}</h2>
+        <p>{{ application.studentEmail }}</p>
+      </div>
+
+      <span
+        class="status"
+        [ngClass]="application.status.toLowerCase()"
+      >
+        {{ application.status }}
+      </span>
+    </div>
+
+    <div class="application-details">
+      <p>
+        <strong>Internship:</strong>
+        {{ application.offerTitle }}
+      </p>
+
+      <p>
+        <strong>Application date:</strong>
+        {{ application.applicationDate | date:'medium' }}
+      </p>
+
+      <div class="cover-letter">
+        <strong>Cover letter:</strong>
+
+        <p>
+          {{ application.coverLetter || 'No cover letter provided.' }}
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="actions"
+      *ngIf="application.status === 'PENDING'"
+    >
+      <button
+        class="accept-button"
+        [disabled]="processingApplicationId === application.id"
+        (click)="updateStatus(application, 'ACCEPTED')"
+      >
+        {{ processingApplicationId === application.id ? 'Processing...' : 'Accept' }}
+      </button>
+
+      <button
+        class="reject-button"
+        [disabled]="processingApplicationId === application.id"
+        (click)="updateStatus(application, 'REJECTED')"
+      >
+        Reject
+      </button>
+    </div>
+
+  </div>
+
+</div>

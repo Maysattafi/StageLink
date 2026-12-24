@@ -1,0 +1,83 @@
+
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <h2 class="logo">StageLink</h2>
+
+    <nav>
+      <a routerLink="/student-dashboard" class="active">
+        <span>🏠</span> Dashboard
+      </a>
+
+      <a routerLink="/offers">
+        <span>💼</span> Browse Offers
+      </a>
+
+      <a routerLink="/my-applications">
+        <span>📄</span> My Applications
+      </a>
+    </nav>
+
+    <button class="logout-button" (click)="logout()">
+      🚪 Logout
+    </button>
+
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <header class="top-header">
+      <div>
+        <h1>Student Dashboard</h1>
+        <p>Manage your internship journey.</p>
+      </div>
+
+      <div class="user-info">
+        <div class="avatar">👤</div>
+        <div>
+          <strong>{{ userName }}</strong>
+          <small>{{ userEmail }}</small>
+        </div>
+      </div>
+    </header>
+
+    <!-- Welcome section -->
+    <section class="welcome-section">
+      <h2>Welcome, {{ userName }}! 👋</h2>
+      <p>
+        Find the right internship and take the next step
+        toward your professional future.
+      </p>
+
+      <a routerLink="/offers" class="browse-button">
+        Explore Internship Offers
+      </a>
+    </section>
+
+    <!-- Dashboard cards -->
+    <section class="dashboard-cards">
+
+      <article class="dashboard-card">
+        <div class="card-icon">💼</div>
+        <h3>Browse Offers</h3>
+        <p>Discover internship opportunities published by companies.</p>
+        <a routerLink="/offers">View Offers →</a>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="card-icon">📄</div>
+        <h3>My Applications</h3>
+        <p>Track the status of your internship applications.</p>
+        <a routerLink="/my-applications">View Applications →</a>
+      </article>
+
+    </section>
+
+  </main>
+
+</div>
+
+

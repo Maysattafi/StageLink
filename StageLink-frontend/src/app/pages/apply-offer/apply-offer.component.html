@@ -1,0 +1,80 @@
+
+<div class="page-container">
+
+  <div class="application-card">
+
+    <div *ngIf="isLoading" class="message">
+      Loading internship details...
+    </div>
+
+    <div *ngIf="!isLoading && offer">
+
+      <h1>Apply for Internship</h1>
+      <p class="subtitle">
+        Review the opportunity and submit your application.
+      </p>
+
+      <div class="offer-summary">
+        <h2>{{ offer.title }}</h2>
+        <p><strong>Company:</strong> {{ offer.companyName }}</p>
+        <p><strong>Location:</strong> {{ offer.location }}</p>
+        <p><strong>Category:</strong> {{ offer.category }}</p>
+        <p><strong>Duration:</strong> {{ offer.duration }}</p>
+        <p><strong>Type:</strong> {{ offer.type }}</p>
+        <p class="description">{{ offer.description }}</p>
+      </div>
+
+      <form (ngSubmit)="submitApplication()" #applicationForm="ngForm">
+
+        <div class="form-group">
+          <label for="coverLetter">Cover letter (optional)</label>
+
+          <textarea
+            id="coverLetter"
+            name="coverLetter"
+            [(ngModel)]="coverLetter"
+            maxlength="2000"
+            rows="7"
+            placeholder="Explain why you are interested in this internship and what you can bring to the company..."
+          ></textarea>
+
+          <small>{{ coverLetter.length }} / 2000 characters</small>
+        </div>
+
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+
+        <div *ngIf="successMessage" class="success-message">
+          {{ successMessage }}
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="cancel()"
+            [disabled]="isSubmitting"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="submit-button"
+            [disabled]="isSubmitting"
+          >
+            {{ isSubmitting ? 'Submitting...' : 'Submit application' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <div *ngIf="!isLoading && !offer && errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+  </div>
+
+</div>

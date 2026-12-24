@@ -1,0 +1,113 @@
+
+<div class="page-container">
+
+  <div class="form-card">
+
+    <h1>Publish an Internship</h1>
+    <p class="subtitle">
+      Fill in the details below to publish a new internship opportunity.
+    </p>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <form (ngSubmit)="createOffer()" #offerForm="ngForm">
+
+      <div class="form-group">
+        <label>Offer title</label>
+        <input
+          type="text"
+          name="title"
+          [(ngModel)]="title"
+          placeholder="Example: Angular Developer Intern"
+          maxlength="150"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea
+          name="description"
+          [(ngModel)]="description"
+          placeholder="Describe the internship, responsibilities and requirements..."
+          maxlength="2000"
+          rows="6"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Location</label>
+        <input
+          type="text"
+          name="location"
+          [(ngModel)]="location"
+          placeholder="Example: Tunis"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select name="category" [(ngModel)]="category" required>
+          <option value="" disabled>Select a category</option>
+          <option value="Informatique">Informatique</option>
+          <option value="Design">Design</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Finance">Finance</option>
+          <option value="Management">Management</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Duration</label>
+        <input
+          type="text"
+          name="duration"
+          [(ngModel)]="duration"
+          placeholder="Example: 3 months"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Internship type</label>
+        <select name="type" [(ngModel)]="type" required>
+          <option value="" disabled>Select internship type</option>
+          <option value="On-site">On-site</option>
+          <option value="Remote">Remote</option>
+          <option value="Hybrid">Hybrid</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancel()"
+          [disabled]="isLoading"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="publish-button"
+          [disabled]="isLoading || offerForm.invalid"
+        >
+          {{ isLoading ? 'Publishing...' : 'Publish offer' }}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,127 @@
+
+<div class="admin-container">
+
+  <h1>Admin Dashboard</h1>
+  <p class="subtitle">Manage StageLink platform users.</p>
+
+  <!-- Loading message -->
+  <div *ngIf="loading" class="message">
+    Loading users...
+  </div>
+
+  <!-- Error message -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Success message -->
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="!loading && !errorMessage">
+
+    <!-- Statistics -->
+    <div class="stats">
+
+      <div class="stat-card">
+        <h3>Total Users</h3>
+        <p>{{ users.length }}</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Students</h3>
+        <p>{{ studentCount }}</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Companies</h3>
+        <p>{{ companyCount }}</p>
+      </div>
+
+    </div>
+
+    <!-- Users table -->
+    <h2>Platform Users</h2>
+
+    <div *ngIf="users.length === 0" class="message">
+      No users found.
+    </div>
+
+    <div class="table-container" *ngIf="users.length > 0">
+
+      <table>
+
+        <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr *ngFor="let user of users">
+
+          <td>{{ user.name }}</td>
+
+          <td>{{ user.email }}</td>
+
+          <td>{{ user.role }}</td>
+
+          <td>
+              <span
+                class="status"
+                [ngClass]="user.enabled ? 'active' : 'inactive'"
+              >
+                {{ user.role === 'ADMIN'
+                ? 'Administrator'
+                : (user.enabled ? 'Active' : 'Inactive') }}
+              </span>
+          </td>
+
+          <td>
+
+            <div
+              class="actions"
+              *ngIf="user.role !== 'ADMIN'"
+            >
+
+              <button
+                class="status-button"
+                [disabled]="processingUserId === user.id"
+                (click)="toggleStatus(user)"
+              >
+                {{ user.enabled ? 'Deactivate' : 'Activate' }}
+              </button>
+
+              <button
+                class="delete-button"
+                [disabled]="processingUserId === user.id"
+                (click)="deleteUser(user)"
+              >
+                Delete
+              </button>
+
+            </div>
+
+            <span *ngIf="user.role === 'ADMIN'">
+                No actions
+              </span>
+
+          </td>
+
+        </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

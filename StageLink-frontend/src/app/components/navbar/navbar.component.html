@@ -1,0 +1,87 @@
+
+<nav class="navbar">
+
+  <a routerLink="/home" class="logo">
+    StageLink
+  </a>
+
+  <div class="nav-links">
+
+    <!-- Public link -->
+    <a
+      routerLink="/offers"
+      routerLinkActive="active"
+    >
+      Internship Offers
+    </a>
+
+    <!-- Student links -->
+    <ng-container *ngIf="role === 'STUDENT'">
+
+      <a routerLink="/student-dashboard">
+        Dashboard
+      </a>
+
+      <a routerLink="/my-applications">
+        My Applications
+      </a>
+
+    </ng-container>
+
+    <!-- Company links -->
+    <ng-container *ngIf="role === 'COMPANY'">
+
+      <a routerLink="/company-dashboard">
+        Dashboard
+      </a>
+
+      <a routerLink="/create-offer">
+        Create Offer
+      </a>
+
+      <a routerLink="/my-offers">
+        My Offers
+      </a>
+
+      <a routerLink="/company-applications">
+        Applications
+      </a>
+
+    </ng-container>
+
+    <!-- Admin links -->
+    <ng-container *ngIf="role === 'ADMIN'">
+
+      <a routerLink="/admin-dashboard">
+        Admin Dashboard
+      </a>
+
+    </ng-container>
+
+  </div>
+
+  <div class="account-section">
+
+    <span *ngIf="role" class="user-name">
+      {{ userName }}
+    </span>
+
+    <a
+      *ngIf="!role"
+      routerLink="/login"
+      class="login-button"
+    >
+      Login
+    </a>
+
+    <button
+      *ngIf="role"
+      class="logout-button"
+      (click)="logout()"
+    >
+      Logout
+    </button>
+
+  </div>
+
+</nav>

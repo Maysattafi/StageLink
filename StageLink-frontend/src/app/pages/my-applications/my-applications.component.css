@@ -1,0 +1,156 @@
+
+.page-container {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f4f6fb;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  color: #172554;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #64748b;
+}
+
+.browse-button {
+  display: inline-block;
+  padding: 12px 18px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.browse-button:hover {
+  background: #1d4ed8;
+}
+
+.applications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.application-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.card-header h2 {
+  color: #172554;
+  margin-bottom: 8px;
+}
+
+.company {
+  color: #64748b;
+}
+
+.status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status.accepted {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status.rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.application-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 20px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.cover-letter {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
+}
+
+.cover-letter p {
+  margin-top: 8px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.message,
+.empty-state {
+  background: white;
+  padding: 35px;
+  text-align: center;
+  border-radius: 10px;
+  color: #64748b;
+}
+
+.empty-state h2 {
+  color: #172554;
+  margin-bottom: 10px;
+}
+
+.empty-state .browse-button {
+  margin-top: 20px;
+}
+
+.error-message {
+  padding: 12px;
+  border-radius: 7px;
+  margin-bottom: 20px;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (max-width: 650px) {
+  .page-container {
+    padding: 20px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .card-header {
+    flex-direction: column;
+  }
+
+  .application-details {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

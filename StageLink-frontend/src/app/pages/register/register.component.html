@@ -1,0 +1,144 @@
+
+<div class="register-container">
+
+  <div class="register-card">
+
+    <h1>Create an Account</h1>
+    <p class="subtitle">Join StageLink and discover new opportunities.</p>
+
+    <!-- Account type selection -->
+    <div class="role-selection">
+
+      <button
+        type="button"
+        [class.active]="role === 'STUDENT'"
+        (click)="role = 'STUDENT'; errorMessage = ''">
+        Student
+      </button>
+
+      <button
+        type="button"
+        [class.active]="role === 'COMPANY'"
+        (click)="role = 'COMPANY'; errorMessage = ''">
+        Company
+      </button>
+
+    </div>
+
+    <form (ngSubmit)="register()">
+
+      <!-- STUDENT FIELDS -->
+      <div *ngIf="role === 'STUDENT'">
+
+        <h2>Student Information</h2>
+
+        <label>First Name</label>
+        <input
+          type="text"
+          name="firstName"
+          [(ngModel)]="firstName"
+          placeholder="Enter your first name"
+          required>
+
+        <label>Last Name</label>
+        <input
+          type="text"
+          name="lastName"
+          [(ngModel)]="lastName"
+          placeholder="Enter your last name"
+          required>
+
+        <label>University</label>
+        <input
+          type="text"
+          name="university"
+          [(ngModel)]="university"
+          placeholder="Enter your university">
+
+        <label>Field of Study</label>
+        <input
+          type="text"
+          name="fieldOfStudy"
+          [(ngModel)]="fieldOfStudy"
+          placeholder="e.g. Software Engineering">
+
+      </div>
+
+      <!-- COMPANY FIELDS -->
+      <div *ngIf="role === 'COMPANY'">
+
+        <h2>Company Information</h2>
+
+        <label>Company Name</label>
+        <input
+          type="text"
+          name="companyName"
+          [(ngModel)]="companyName"
+          placeholder="Enter your company name"
+          required>
+
+        <label>Description</label>
+        <textarea
+          name="description"
+          [(ngModel)]="description"
+          placeholder="Describe your company">
+        </textarea>
+
+        <label>Address</label>
+        <input
+          type="text"
+          name="address"
+          [(ngModel)]="address"
+          placeholder="Enter company address">
+
+      </div>
+
+      <!-- COMMON FIELDS -->
+      <h2>Account Information</h2>
+
+      <label>Email</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Enter your email"
+        required>
+
+      <label>Password</label>
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="At least 8 characters"
+        minlength="8"
+        required>
+
+      <!-- MESSAGES -->
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <div *ngIf="successMessage" class="success-message">
+        {{ successMessage }}
+      </div>
+
+      <!-- SUBMIT -->
+      <button
+        type="submit"
+        class="register-button"
+        [disabled]="isLoading">
+
+        {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+
+      </button>
+
+    </form>
+
+    <p class="login-link">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+  </div>
+
+</div>

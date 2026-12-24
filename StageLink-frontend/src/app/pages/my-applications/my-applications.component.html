@@ -1,0 +1,79 @@
+
+<div class="page-container">
+
+  <header class="page-header">
+    <div>
+      <h1>My Applications</h1>
+      <p>Track the status of your internship applications.</p>
+    </div>
+
+    <a routerLink="/offers" class="browse-button">
+      Browse internships
+    </a>
+  </header>
+
+  <!-- Loading state -->
+  <div *ngIf="isLoading" class="message">
+    Loading your applications...
+  </div>
+
+  <!-- Error state -->
+  <div *ngIf="!isLoading && errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="!isLoading && !errorMessage && applications.length === 0"
+       class="empty-state">
+    <h2>No applications yet</h2>
+    <p>You haven't applied for any internships.</p>
+    <a routerLink="/offers" class="browse-button">
+      Find an internship
+    </a>
+  </div>
+
+  <!-- Applications list -->
+  <div *ngIf="!isLoading && !errorMessage && applications.length > 0"
+       class="applications-list">
+
+    <article
+      class="application-card"
+      *ngFor="let application of applications"
+    >
+
+      <div class="card-header">
+        <div>
+          <h2>{{ application.offerTitle }}</h2>
+          <p class="company">{{ application.companyName }}</p>
+        </div>
+
+        <span
+          class="status"
+          [ngClass]="application.status.toLowerCase()"
+        >
+          {{ application.status }}
+        </span>
+      </div>
+
+      <div class="application-details">
+        <p>
+          <strong>Application ID:</strong>
+          #{{ application.id }}
+        </p>
+
+        <p>
+          <strong>Application date:</strong>
+          {{ application.applicationDate | date:'mediumDate' }}
+        </p>
+      </div>
+
+      <div *ngIf="application.coverLetter" class="cover-letter">
+        <strong>Your cover letter</strong>
+        <p>{{ application.coverLetter }}</p>
+      </div>
+
+    </article>
+
+  </div>
+
+</div>

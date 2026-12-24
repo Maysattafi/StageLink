@@ -1,0 +1,78 @@
+
+<div class="page-container">
+
+  <header class="page-header">
+    <div>
+      <h1>My Internship Offers</h1>
+      <p>Manage the internship opportunities published by your company.</p>
+    </div>
+
+    <a routerLink="/create-offer" class="create-button">
+      + Publish an offer
+    </a>
+  </header>
+
+  <div *ngIf="isLoading" class="message">
+    Loading your offers...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="success-message">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && offers.length === 0"
+       class="empty-state">
+    <h2>No offers published yet</h2>
+    <p>Publish your first internship opportunity to attract candidates.</p>
+    <a routerLink="/create-offer" class="create-button">
+      Publish your first offer
+    </a>
+  </div>
+
+  <div *ngIf="!isLoading && offers.length > 0" class="offers-grid">
+
+    <article class="offer-card" *ngFor="let offer of offers">
+
+      <div class="card-header">
+        <span class="category">{{ offer.category }}</span>
+        <span class="status">{{ offer.status }}</span>
+      </div>
+
+      <h2>{{ offer.title }}</h2>
+
+      <p class="description">{{ offer.description }}</p>
+
+      <div class="offer-details">
+        <p><strong>Location:</strong> {{ offer.location }}</p>
+        <p><strong>Duration:</strong> {{ offer.duration }}</p>
+        <p><strong>Type:</strong> {{ offer.type }}</p>
+      </div>
+
+      <div class="card-actions">
+
+        <a
+          [routerLink]="['/edit-offer', offer.id]"
+          class="edit-button"
+        >
+          Edit
+        </a>
+
+        <button
+          class="delete-button"
+          (click)="deleteOffer(offer)"
+          [disabled]="deletingOfferId === offer.id"
+        >
+          {{ deletingOfferId === offer.id ? 'Deleting...' : 'Delete' }}
+        </button>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</div>

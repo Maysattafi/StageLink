@@ -1,0 +1,130 @@
+
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <h2 class="logo">StageLink</h2>
+
+    <nav>
+
+      <a routerLink="/company-dashboard" class="active">
+        <span>🏠</span> Dashboard
+      </a>
+
+      <a routerLink="/offers">
+        <span>💼</span> Browse Offers
+      </a>
+
+      <a routerLink="/my-offers">
+        <span>📋</span> My Offers
+      </a>
+
+      <a routerLink="/company-applications">
+        <span>📄</span> Applications
+      </a>
+
+    </nav>
+
+    <button class="logout-button" (click)="logout()">
+      🚪 Logout
+    </button>
+
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <header class="top-header">
+
+      <div>
+        <h1>Company Dashboard</h1>
+        <p>Manage your internship opportunities and candidates.</p>
+      </div>
+
+      <div class="user-info">
+        <div class="avatar">🏢</div>
+
+        <div>
+          <strong>{{ companyName }}</strong>
+          <small>{{ companyEmail }}</small>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- Welcome section -->
+    <section class="welcome-section">
+
+      <h2>Welcome, {{ companyName }}! 👋</h2>
+
+      <p>
+        Find talented students, publish internship opportunities,
+        and manage your recruitment process.
+      </p>
+
+      <a routerLink="/create-offer" class="publish-button">
+        + Publish an Internship
+      </a>
+
+    </section>
+
+    <!-- Dashboard cards -->
+    <section class="dashboard-cards">
+
+      <article class="dashboard-card">
+
+        <div class="card-icon">➕</div>
+
+        <h3>Publish an Offer</h3>
+
+        <p>
+          Create a new internship opportunity
+          and attract potential candidates.
+        </p>
+
+        <a routerLink="/create-offer">
+          Create Offer →
+        </a>
+
+      </article>
+
+      <article class="dashboard-card">
+
+        <div class="card-icon">💼</div>
+
+        <h3>My Offers</h3>
+
+        <p>
+          View, edit, and manage your published
+          internship opportunities.
+        </p>
+
+        <a routerLink="/my-offers">
+          Manage Offers →
+        </a>
+
+      </article>
+
+      <article class="dashboard-card">
+
+        <div class="card-icon">📄</div>
+
+        <h3>Applications</h3>
+
+        <p>
+          Review applications submitted by students
+          and manage their statuses.
+        </p>
+
+        <a routerLink="/company-applications">
+          View Applications →
+        </a>
+
+      </article>
+
+    </section>
+
+  </main>
+
+</div>

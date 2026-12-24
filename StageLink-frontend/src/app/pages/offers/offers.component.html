@@ -1,0 +1,86 @@
+
+<div class="offers-container">
+
+  <header class="page-header">
+    <h1>Find Your Internship</h1>
+    <p>Discover opportunities and take the next step in your career.</p>
+  </header>
+
+  <!-- Loading state -->
+  <div *ngIf="loading" class="message">
+    Loading internship offers...
+  </div>
+
+  <!-- Error state -->
+  <div *ngIf="!loading && errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="!loading && !errorMessage && offers.length === 0"
+       class="message">
+    No internship offers available.
+  </div>
+
+  <!-- Offers list -->
+  <div *ngIf="!loading && !errorMessage && offers.length > 0">
+
+    <div class="offers-grid">
+
+      <article class="offer-card" *ngFor="let offer of offers">
+
+        <div class="offer-header">
+          <h2>{{ offer.title }}</h2>
+          <span class="offer-type">{{ offer.type }}</span>
+        </div>
+
+        <p class="company">{{ offer.companyName }}</p>
+
+        <p class="description">{{ offer.description }}</p>
+
+        <div class="offer-details">
+          <span>📍 {{ offer.location }}</span>
+          <span>📂 {{ offer.category }}</span>
+          <span>🕒 {{ offer.duration }}</span>
+        </div>
+
+        <a
+          [routerLink]="['/apply', offer.id]"
+          class="apply-button"
+        >
+          Apply now
+        </a>
+
+      </article>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" *ngIf="totalPages > 0">
+
+      <button
+        (click)="previousPage()"
+        [disabled]="currentPage === 0"
+      >
+        Previous
+      </button>
+
+      <span>Page {{ currentPage + 1 }} of {{ totalPages }}</span>
+
+      <button
+        (click)="nextPage()"
+        [disabled]="currentPage >= totalPages - 1"
+      >
+        Next
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Total offers -->
+  <p class="total-count" *ngIf="!loading && !errorMessage">
+    {{ totalElements }} internship offers available
+  </p>
+
+</div>
